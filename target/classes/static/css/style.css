@@ -7,15 +7,15 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-    --bg:         #0a0a0f;
-    --surface:    #16161d;
-    --surface2:   #22222c;
-    --surface3:   #2c2c38;
-    --gold:       #e8b84b;
-    --gold-dim:   #b8922e;
-    --gold-glow:  rgba(232,184,75,0.15);
-    --text:       #f0ede6;
-    --text-muted: #7a7870;
+    --bg:         #0b1120;
+    --surface:    #131d30;
+    --surface2:   #1c2a42;
+    --surface3:   #243350;
+    --gold:       #5b9cf6;
+    --gold-dim:   #3a7de0;
+    --gold-glow:  rgba(91,156,246,0.15);
+    --text:       #e8edf5;
+    --text-muted: #6b7a99;
     --danger:     #e05555;
     --radius:     14px;
     --radius-sm:  8px;
@@ -46,8 +46,7 @@ a:hover { text-decoration: underline; }
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    /* Imagen de fondo cinematográfica desde Unsplash (cine/oscuridad) */
-    background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600&q=80');
+    background-image: url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=1600&q=80');
     background-size: cover;
     background-position: center 30%;
 }
@@ -122,7 +121,7 @@ a:hover { text-decoration: underline; }
 }
 
 .hero-cta:hover {
-    background: #f0c85a;
+    background: #7eb1f9;
     transform: translateY(-2px);
     text-decoration: none;
     color: #0a0a0f;
@@ -335,7 +334,7 @@ a:hover { text-decoration: underline; }
 .btn-primary {
     display: inline-block;
     padding: 10px 20px;
-    background: var(--gold);
+    background: #7eb1f9;
     color: #0a0a0f;
     font-weight: 700;
     font-size: 0.87rem;
@@ -349,7 +348,7 @@ a:hover { text-decoration: underline; }
 }
 
 .btn-primary:hover {
-    background: #f0c85a;
+    background: #7eb1f9;
     transform: translateY(-1px);
     text-decoration: none;
     color: #0a0a0f;

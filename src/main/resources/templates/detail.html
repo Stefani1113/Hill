@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${detail.title} + ' — OMDb'">Detalle</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- PWA: manifiesto y color de barra del navegador -->
+    <link rel="manifest" th:href="@{/manifest.json}">
+    <meta name="theme-color" content="#e8b84b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hill Explorer">
 </head>
 <body>
 
@@ -155,5 +162,11 @@
         <p>Datos provistos por <a href="https://www.omdbapi.com" target="_blank">OMDb API</a></p>
     </footer>
 
+    <!-- Registro del Service Worker -->
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js');
+}
+</script>
 </body>
 </html>
