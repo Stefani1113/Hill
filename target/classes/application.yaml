@@ -17,5 +17,5 @@ server:
 
 omdb:
   api:
-    key: 795671f7
+    key: ${795671f7}  
     url: https://www.omdbapi.com/
