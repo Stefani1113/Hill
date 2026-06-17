@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: omdb-hill
+
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+    mode: HTML
+
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+
+server:
+  port: 8080
+
+omdb:
+  api:
+    key: 795671f7
+    url: https://www.omdbapi.com/

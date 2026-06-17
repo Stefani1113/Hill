@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${tipo} + ' con Hill — OMDb'">Lista</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="page-header">
+        <a href="/" class="back-link">← Menú principal</a>
+        <h1 th:text="${tipo} + ' con Hill'">Resultados</h1>
+        <!-- Total de resultados disponibles en OMDb -->
+        <p class="results-count" th:if="${result.response == 'True'}">
+            Mostrando 10 de
+            <strong th:text="${result.totalResults}">?</strong>
+            resultados en OMDb
+        </p>
+    </header>
+
+    <main class="list-main">
+
+        <!-- ===== ERROR: No se encontraron resultados ===== -->
+        <div class="error-box" th:if="${result.response == 'False'}">
+            <div class="error-icon">⚠️</div>
+            <h2>No se encontraron resultados</h2>
+            <!-- Mensaje de error devuelto por OMDb o problema de conexión -->
+            <p th:text="${result.error}">Error desconocido</p>
+            <a href="/" class="btn-primary">Volver al menú</a>
+        </div>
+
+        <!-- ===== LISTA DE RESULTADOS ===== -->
+        <div class="results-grid" th:if="${result.response == 'True'}">
+
+            <!-- Itera sobre cada elemento del array "Search" -->
+            <div class="result-card" th:each="item : ${result.search}">
+
+                <!-- Póster: si es "N/A" muestra imagen por defecto -->
+                <div class="result-poster">
+                    <img th:if="${item.poster != 'N/A'}"
+                         th:src="${item.poster}"
+                         th:alt="${item.title}"
+                         class="poster-img">
+                    <!-- Imagen informativa cuando no hay póster disponible -->
+                    <div class="no-poster" th:unless="${item.poster != 'N/A'}">
+                        <span>🎬</span>
+                        <p>Sin imagen disponible</p>
+                    </div>
+                </div>
+
+                <!-- Info básica -->
+                <div class="result-info">
+                    <h3 th:text="${item.title}">Título</h3>
+                    <p class="result-year" th:text="${item.year}">Año</p>
+                    <span class="result-type" th:text="${item.type}">tipo</span>
+                </div>
+
+                <!-- Botón para ver detalle — usa el imdbID directamente -->
+                <div class="result-actions">
+                    <!-- Si es serie va a /series/detail, si es película a /movies/detail -->
+                    <a th:if="${item.type == 'series'}"
+                       th:href="'/series/detail?id=' + ${item.imdbID}"
+                       class="btn-detail">Ver detalle →</a>
+
+                    <a th:if="${item.type == 'movie'}"
+                       th:href="'/movies/detail?id=' + ${item.imdbID}"
+                       class="btn-detail">Ver detalle →</a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Datos provistos por <a href="https://www.omdbapi.com" target="_blank">OMDb API</a></p>
+    </footer>
+
+</body>
+</html>

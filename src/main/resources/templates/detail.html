@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${detail.title} + ' — OMDb'">Detalle</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="page-header">
+        <a th:href="${backUrl}" th:text="${backLabel}" class="back-link">← Volver</a>
+        <h1 th:text="${detail.title}">Título</h1>
+    </header>
+
+    <main class="detail-main">
+
+        <!-- ===== ERROR: ID incorrecto o sin conexión ===== -->
+        <div class="error-box" th:if="${detail.response == 'False'}">
+            <div class="error-icon">⚠️</div>
+            <h2>No se encontró información</h2>
+            <p th:text="${detail.error}">Error desconocido</p>
+            <a th:href="${backUrl}" class="btn-primary">Volver</a>
+        </div>
+
+        <!-- ===== CONTENIDO DETALLADO ===== -->
+        <div class="detail-content" th:if="${detail.response == 'True'}">
+
+            <!-- Columna izquierda: póster -->
+            <aside class="detail-poster">
+                <!-- Muestra el póster si está disponible -->
+                <img th:if="${detail.hasPoster()}"
+                     th:src="${detail.poster}"
+                     th:alt="${detail.title}"
+                     class="poster-large">
+                <!-- Mensaje informativo si no hay póster -->
+                <div class="no-poster large" th:unless="${detail.hasPoster()}">
+                    <span>🎬</span>
+                    <p>Imagen no disponible</p>
+                </div>
+
+                <!-- Rating IMDb destacado -->
+                <div class="imdb-badge" th:if="${detail.hasValue(detail.imdbRating)}">
+                    <span class="imdb-label">IMDb</span>
+                    <span class="imdb-score" th:text="${detail.imdbRating}">N/A</span>
+                    <span class="imdb-max">/10</span>
+                </div>
+            </aside>
+
+            <!-- Columna derecha: datos -->
+            <section class="detail-data">
+
+                <!-- Título y año -->
+                <div class="detail-header">
+                    <h2 th:text="${detail.title}">Título</h2>
+                    <div class="detail-meta">
+                        <span th:if="${detail.hasValue(detail.year)}" th:text="${detail.year}" class="tag">Año</span>
+                        <span th:if="${detail.hasValue(detail.rated)}" th:text="${detail.rated}" class="tag tag-rated">Rated</span>
+                        <span th:if="${detail.hasValue(detail.runtime)}" th:text="${detail.runtime}" class="tag">Runtime</span>
+                        <!-- Temporadas solo aparece en series -->
+                        <span th:if="${detail.hasValue(detail.totalSeasons)}"
+                              th:text="${detail.totalSeasons} + ' temporada(s)'"
+                              class="tag tag-seasons">Temporadas</span>
+                    </div>
+                </div>
+
+                <!-- Géneros -->
+                <div class="detail-row" th:if="${detail.hasValue(detail.genre)}">
+                    <span class="detail-label">Género</span>
+                    <span class="detail-value" th:text="${detail.genre}">N/A</span>
+                </div>
+                <div class="detail-row no-data" th:unless="${detail.hasValue(detail.genre)}">
+                    <span class="detail-label">Género</span>
+                    <span class="detail-na">No disponible</span>
+                </div>
+
+                <!-- Director -->
+                <div class="detail-row" th:if="${detail.hasValue(detail.director)}">
+                    <span class="detail-label">Director</span>
+                    <span class="detail-value" th:text="${detail.director}">N/A</span>
+                </div>
+                <div class="detail-row no-data" th:unless="${detail.hasValue(detail.director)}">
+                    <span class="detail-label">Director</span>
+                    <span class="detail-na">No disponible</span>
+                </div>
+
+                <!-- Escritor -->
+                <div class="detail-row" th:if="${detail.hasValue(detail.writer)}">
+                    <span class="detail-label">Escritor</span>
+                    <span class="detail-value" th:text="${detail.writer}">N/A</span>
+                </div>
+
+                <!-- Actores -->
+                <div class="detail-row" th:if="${detail.hasValue(detail.actors)}">
+                    <span class="detail-label">Actores</span>
+                    <span class="detail-value" th:text="${detail.actors}">N/A</span>
+                </div>
+                <div class="detail-row no-data" th:unless="${detail.hasValue(detail.actors)}">
+                    <span class="detail-label">Actores</span>
+                    <span class="detail-na">No disponible</span>
+                </div>
+
+                <!-- Sinopsis -->
+                <div class="detail-plot" th:if="${detail.hasValue(detail.plot)}">
+                    <span class="detail-label">Sinopsis</span>
+                    <p th:text="${detail.plot}">N/A</p>
+                </div>
+
+                <!-- País e idioma -->
+                <div class="detail-row" th:if="${detail.hasValue(detail.country)}">
+                    <span class="detail-label">País</span>
+                    <span class="detail-value" th:text="${detail.country}">N/A</span>
+                </div>
+                <div class="detail-row" th:if="${detail.hasValue(detail.language)}">
+                    <span class="detail-label">Idioma</span>
+                    <span class="detail-value" th:text="${detail.language}">N/A</span>
+                </div>
+
+                <!-- Fecha de estreno -->
+                <div class="detail-row" th:if="${detail.hasValue(detail.released)}">
+                    <span class="detail-label">Estreno</span>
+                    <span class="detail-value" th:text="${detail.released}">N/A</span>
+                </div>
+
+                <!-- Premios -->
+                <div class="detail-row awards" th:if="${detail.hasValue(detail.awards)}">
+                    <span class="detail-label">Premios</span>
+                    <span class="detail-value" th:text="${detail.awards}">N/A</span>
+                </div>
+
+                <!-- Votos IMDb -->
+                <div class="detail-row" th:if="${detail.hasValue(detail.imdbVotes)}">
+                    <span class="detail-label">Votos IMDb</span>
+                    <span class="detail-value" th:text="${detail.imdbVotes}">N/A</span>
+                </div>
+
+                <!-- Calificaciones de otras fuentes -->
+                <div class="ratings-section" th:if="${detail.ratings != null and !detail.ratings.isEmpty()}">
+                    <span class="detail-label">Calificaciones</span>
+                    <div class="ratings-list">
+                        <div class="rating-item" th:each="rating : ${detail.ratings}">
+                            <span class="rating-source" th:text="${rating.source}">Fuente</span>
+                            <span class="rating-value" th:text="${rating.value}">Valor</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Datos provistos por <a href="https://www.omdbapi.com" target="_blank">OMDb API</a></p>
+    </footer>
+
+</body>
+</html>

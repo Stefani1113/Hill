@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hill Explorer — OMDb</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- ===== HERO con imagen de fondo de película ===== -->
+    <header class="hero">
+        <!-- Overlay oscuro encima de la imagen para legibilidad -->
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-eyebrow">OMDb API Explorer</span>
+            <h1 class="hero-title">Hill <span class="accent">Explorer</span></h1>
+            <p class="hero-sub">Descubre películas y series con "Hill" en su título</p>
+            <a href="#consultas" class="hero-cta">Explorar ahora ↓</a>
+        </div>
+
+        <!-- Pósters decorativos flotando en el hero -->
+        <div class="hero-posters">
+            <div class="poster-float p1">
+                <img src="https://m.media-amazon.com/images/M/MV5BMTU4NzA4MDEwNF5BMl5BanBnXkFtZTgwMTQxODYzNjM@._V1_SX300.jpg" alt="Haunting of Hill House">
+            </div>
+            <div class="poster-float p2">
+                <img src="https://m.media-amazon.com/images/M/MV5BZjY3YWI5OTMtYTdlNy00ZTZiLWEwYjItN2M1MGVkMDM4ZDExXkEyXkFqcGc@._V1_SX300.jpg" alt="Notting Hill">
+            </div>
+            <div class="poster-float p3">
+                <img src="https://m.media-amazon.com/images/M/MV5BYTczZmZlZmEtODU4ZS00YzgzLThiMDUtMGE0ZmJhYzdhZGY5XkEyXkFqcGc@._V1_SX300.jpg" alt="Silent Hill">
+            </div>
+            <div class="poster-float p4">
+                <img src="https://m.media-amazon.com/images/M/MV5BMzk2YjJiNzMtZjk2Mi00ZGU5LWI1ZTUtNjIwMGI2NjZiMTVjXkEyXkFqcGc@._V1_SX300.jpg" alt="One Tree Hill">
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MENÚ PRINCIPAL ===== -->
+    <main class="main-menu" id="consultas">
+
+        <div class="section-header">
+            <span class="section-eyebrow">4 consultas disponibles</span>
+            <h2 class="section-title">¿Qué quieres explorar?</h2>
+        </div>
+
+        <div class="cards-grid">
+
+            <!-- CARD 1: Series -->
+            <a href="/series" class="menu-card card-browse">
+                <div class="card-top">
+                    <span class="card-num">01</span>
+                    <div class="card-icon">📺</div>
+                </div>
+                <div class="card-body">
+                    <h2>Series con Hill</h2>
+                    <p>Explora todas las series en OMDb cuyo título incluye "Hill".</p>
+                </div>
+                <div class="card-footer">
+                    <span class="card-tag">Listado</span>
+                    <span class="card-arrow">→</span>
+                </div>
+            </a>
+
+            <!-- CARD 2: Películas -->
+            <a href="/movies" class="menu-card card-browse">
+                <div class="card-top">
+                    <span class="card-num">02</span>
+                    <div class="card-icon">🎬</div>
+                </div>
+                <div class="card-body">
+                    <h2>Películas con Hill</h2>
+                    <p>Explora todas las películas en OMDb cuyo título incluye "Hill".</p>
+                </div>
+                <div class="card-footer">
+                    <span class="card-tag">Listado</span>
+                    <span class="card-arrow">→</span>
+                </div>
+            </a>
+
+            <!-- CARD 3: Detalle serie -->
+            <div class="menu-card card-detail">
+                <div class="card-top">
+                    <span class="card-num">03</span>
+                    <div class="card-icon">🔍</div>
+                </div>
+                <div class="card-body">
+                    <h2>Detalle de una serie</h2>
+                    <p>Selecciona una serie para ver actores, temporadas y calificaciones.</p>
+                </div>
+                <form action="/series/detail" method="get" class="card-form">
+                    <select name="id" class="select-input">
+                        <option value="tt6763664">The Haunting of Hill House (2018)</option>
+                        <option value="tt0368530">One Tree Hill (2003)</option>
+                        <option value="tt0118375">King of the Hill (1997)</option>
+                        <option value="tt7187044">City on a Hill (2019)</option>
+                        <option value="tt0081873">Hill Street Blues (1981)</option>
+                        <option value="tt0063869">The Benny Hill Show (1969)</option>
+                        <option value="tt0197148">Mission Hill (1999)</option>
+                        <option value="tt12190580">Lenox Hill (2020)</option>
+                        <option value="tt0075512">Grange Hill (1978)</option>
+                        <option value="tt12953630">Fog Hill of Five Elements (2020)</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Ver detalle →</button>
+                </form>
+                <span class="card-tag bottom">Detalle</span>
+            </div>
+
+            <!-- CARD 4: Detalle película -->
+            <div class="menu-card card-detail">
+                <div class="card-top">
+                    <span class="card-num">04</span>
+                    <div class="card-icon">🎥</div>
+                </div>
+                <div class="card-body">
+                    <h2>Detalle de una película</h2>
+                    <p>Selecciona una película para ver director, actores y calificaciones.</p>
+                </div>
+                <form action="/movies/detail" method="get" class="card-form">
+                    <select name="id" class="select-input">
+                        <option value="tt0125439">Notting Hill (1999)</option>
+                        <option value="tt0384537">Silent Hill (2006)</option>
+                        <option value="tt0938330">Silent Hill: Revelation (2012)</option>
+                        <option value="tt0185371">House on Haunted Hill (1999)</option>
+                        <option value="tt1798188">From Up on Poppy Hill (2011)</option>
+                        <option value="tt0051744">House on Haunted Hill (1959)</option>
+                        <option value="tt0093137">Hamburger Hill (1987)</option>
+                        <option value="tt0112966">The Englishman Who Went Up a Hill (1995)</option>
+                        <option value="tt22868010">Return to Silent Hill (2026)</option>
+                        <option value="tt0059274">The Hill (1965)</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Ver detalle →</button>
+                </form>
+                <span class="card-tag bottom">Detalle</span>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Datos provistos por <a href="https://www.omdbapi.com" target="_blank">OMDb API</a></p>
+    </footer>
+
+</body>
+</html>
